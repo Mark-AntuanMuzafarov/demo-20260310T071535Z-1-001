@@ -25,4 +25,10 @@ public class AttemptController {
         AttemptEntity savedUser = attemptRepository.save(new AttemptEntity(attemptInfo.getNum(), attemptInfo.getBik(), attemptInfo.getCow()));
         return ResponseEntity.ok(attemptInfo);
     }
+
+    @PutMapping("/number")
+    public ResponseEntity<void> reSTART() {
+        attemptRepository.deleteAll();
+        AttemptInfo.newNumber();
+    }
 }
